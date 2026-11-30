@@ -23,6 +23,8 @@
   ],
   "vars": {
     "ENVIRONMENT": "production",
-    "TURNSTILE_SITE_KEY": "0x4AAAAAAA..."
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGYWfs1FBehKSuKI"
   }
 }
+
+

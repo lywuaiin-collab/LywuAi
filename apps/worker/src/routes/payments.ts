@@ -87,17 +87,9 @@ paymentRoutes.post('/create-order', authMiddleware, async (c) => {
   const amountPaise = PRICING[plan][period];
 
   if (!keyId || !keySecret) {
-    // Dev mode: return a mock order so the frontend can display UI
-    return c.json({
-      order_id: 'order_DEV_MODE_' + nanoid(10),
-      amount: amountPaise,
-      currency: PRO_CURRENCY,
-      key_id: 'rzp_test_placeholder',
-      plan,
-      period,
-      dev_mode: true,
-    });
+    return c.json({ error: 'Payment keys not configured' }, 500);
   }
+
 
   try {
     const receiptId = `rcpt_${user.userId}_${Date.now()}`;
