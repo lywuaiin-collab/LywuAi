@@ -185,28 +185,75 @@ export const App: React.FC = () => {
                 </a>
               </div>
 
-              {/* Feature Highlights Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-16 text-left">
+              {/* Feature Highlights Grid (Business-Oriented) */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-14 text-left">
                 <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
                   <div className="text-xl mb-2">⚡</div>
-                  <h3 className="font-bold text-sm text-slate-900 mb-1">Sub-50ms Fast Cloud Hosting</h3>
+                  <h3 className="font-bold text-sm text-slate-900 mb-1">Loads Instantly on Any Phone</h3>
                   <p className="text-xs text-slate-500 leading-relaxed">
-                    Published statically across high-speed global cloud infrastructure with zero server latency.
+                    Your business website opens in a blink on mobile and desktop, with automatic SSL security included.
                   </p>
                 </div>
                 <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
                   <div className="text-xl mb-2">💬</div>
-                  <h3 className="font-bold text-sm text-slate-900 mb-1">WhatsApp &amp; Call CTA</h3>
+                  <h3 className="font-bold text-sm text-slate-900 mb-1">Get Customers on WhatsApp</h3>
                   <p className="text-xs text-slate-500 leading-relaxed">
-                    Turn visitors into paying customers with 1-click floating WhatsApp chat and phone buttons.
+                    Turn visitors into paying clients with 1-click floating WhatsApp chat and direct phone call buttons.
                   </p>
                 </div>
                 <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
-                  <div className="text-xl mb-2">🛡️</div>
-                  <h3 className="font-bold text-sm text-slate-900 mb-1">Smart Spam Protection</h3>
+                  <div className="text-xl mb-2">🤖</div>
+                  <h3 className="font-bold text-sm text-slate-900 mb-1">24/7 AI Receptionist &amp; Leads</h3>
                   <p className="text-xs text-slate-500 leading-relaxed">
-                    Built-in intelligent spam defense guards your contact forms without annoying captchas.
+                    An AI assistant answers visitor questions day and night, while spam-free forms send real leads to your inbox.
                   </p>
+                </div>
+              </div>
+
+              {/* 3 Simple Steps for Business Owners */}
+              <div className="pt-12">
+                <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-blue-600 mb-1">
+                    Simple 3-Step Setup
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-black text-slate-900 mb-6">
+                    No Coding. No Designers. Live in Minutes.
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
+                    <div className="flex items-start space-x-3">
+                      <div className="w-8 h-8 rounded-xl bg-blue-600 text-white font-black text-sm flex items-center justify-center shrink-0">
+                        1
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-sm text-slate-900">Pick Your Business Style</h3>
+                        <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                          Choose from 10 ready-made designs for local services, clinics, salons, restaurants, and more.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start space-x-3">
+                      <div className="w-8 h-8 rounded-xl bg-blue-600 text-white font-black text-sm flex items-center justify-center shrink-0">
+                        2
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-sm text-slate-900">Describe Your Business</h3>
+                        <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                          Tell our AI what you do in one sentence and it writes your headlines, services, and contact info.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start space-x-3">
+                      <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white font-black text-sm flex items-center justify-center shrink-0">
+                        3
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-sm text-slate-900">Publish &amp; Get Leads</h3>
+                        <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                          Go live in 1 click, connect your own domain, and start receiving WhatsApp messages and inquiries.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
