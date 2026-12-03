@@ -115,7 +115,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({
 
               <h3 className="text-sm font-bold text-slate-900">3. Subscription Pricing & Terms</h3>
               <p>
-                LywuAi requires a $1/month subscription for all users, including AI generation, hosting, WhatsApp integrations, 24/7 AI Receptionist, and custom domain connection. No credit card or recurring subscription is required.
+                LywuAi offers all-inclusive access for $1/month, including AI generation, cloud hosting, WhatsApp integrations, 24/7 AI Receptionist, and custom domain connection. Custom agency projects via GrowthMachine Studio are billed separately.
               </p>
 
               <h3 className="text-sm font-bold text-slate-900">4. Permissible Use</h3>
@@ -158,7 +158,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({
             <div className="space-y-4">
               <h3 className="text-sm font-bold text-slate-900">LywuAi Subscription Terms: $1/month, Auto-renews, No Refunds</h3>
               <p>
-                LywuAi is completely free for all users. There are <strong>no subscription fees, no recurring charges, and no credit card required</strong> to use any feature on the platform — including live publishing, custom domain connection, 24/7 AI Receptionist, and all 10 industry templates.
+                LywuAi is available on a simple flat <strong>$1/month</strong> plan with full access to all platform features — including live publishing, custom domain connection, 24/7 AI Receptionist, and all 10 industry templates. Subscriptions renew monthly and payments are non-refundable once the billing period begins; you may cancel anytime before your next renewal.
               </p>
 
               <h3 className="text-sm font-bold text-slate-900">Custom Agency Builds (GrowthMachine Studio)</h3>

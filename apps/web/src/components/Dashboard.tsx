@@ -77,7 +77,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           }`}
         >
           <Plus size={16} />
-          <span>{canCreateSite ? 'New Website' : '1 Free Website Included'}</span>
+          <span>{canCreateSite ? 'New Website' : '1 Website Included'}</span>
         </button>
       </div>
 

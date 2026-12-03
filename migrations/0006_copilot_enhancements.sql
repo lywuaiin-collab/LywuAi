@@ -34,7 +34,7 @@ INSERT OR IGNORE INTO copilot_knowledge_base (id, title, content, category, keyw
 INSERT OR IGNORE INTO copilot_knowledge_base (id, title, content, category, keywords) VALUES
 ('kb-004', 'Publish Website', 'To publish your site: 1) Click the blue Publish button in the top right header of the visual editor. 2) Your site compiles and deploys across global edge infrastructure with automatic free SSL. 3) Click View Live Site or share your URL.', 'publishing', 'publish,live,launch,deploy,go live');
 INSERT OR IGNORE INTO copilot_knowledge_base (id, title, content, category, keywords) VALUES
-('kb-005', 'Pricing - 100% Free', 'LywuAi is 100% free forever. No credit card, no subscription, no hidden fees. Every account gets live publishing, custom domain, AI Receptionist, WhatsApp buttons, all 10 templates, and AI copywriting for free.', 'pricing', 'free,price,pricing,cost,plan,subscription,fee');
+('kb-005', 'Pricing - $1/month', 'LywuAi is $1/month only with all features included. Every account gets live publishing, custom domain, AI Receptionist, WhatsApp buttons, all 10 templates, and AI copywriting with no hidden fees.', 'pricing', 'free,price,pricing,cost,plan,subscription,fee');
 INSERT OR IGNORE INTO copilot_knowledge_base (id, title, content, category, keywords) VALUES
 ('kb-006', 'SEO Setup', 'To improve Google ranking: 1) Open the SEO tab in the editor. 2) Set Meta Title (e.g. Business Name — Service in City). 3) Write Meta Description (1-2 sentences about what you do). 4) These tags help Google index your site and create rich preview cards for WhatsApp sharing.', 'seo', 'seo,google,search,meta,rank,visibility');
 INSERT OR IGNORE INTO copilot_knowledge_base (id, title, content, category, keywords) VALUES

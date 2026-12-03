@@ -167,8 +167,7 @@ async function loadChatHistory(
        ORDER BY created_at DESC
        LIMIT ?`
     )
-      .bind(sessionId)
-      .limit(limit)
+      .bind(sessionId, limit)
       .all<ChatMessage>();
     return (result.results || []).reverse(); // oldest first
   } catch {
@@ -218,8 +217,8 @@ function getSmartCopilotReply(message: string, context?: string): string {
   }
 
   // 4. Pricing / Free / Cost / Plans
-  if (q.includes('free') || q.includes('price') || q.includes('pricing') || q.includes('cost') || q.includes('plan') || q.includes('$3') || q.includes('upgrade') || q.includes('subscription')) {
-    return `✨ **LywuAi is $1/month only for all users!**\n\nEvery account includes:\n• Live instant publishing with sub-50ms cloud edge hosting & free SSL\n• Free Custom Domain connection (link yourdomain.com for $0)\n• 24/7 AI Receptionist chatbot for website visitors\n• 1-Click WhatsApp & Phone Call buttons\n• All 10 industry starter templates\n• High-converting AI copywriting & media uploads\n\nThere are no credit cards required, no paywalls, and no hidden monthly fees.`;
+  if (q.includes('free') || q.includes('price') || q.includes('pricing') || q.includes('cost') || q.includes('plan') || q.includes('$3') || q.includes('$1') || q.includes('upgrade') || q.includes('subscription')) {
+    return `✨ **LywuAi is $1/month only for all users!**\n\nEvery account includes:\n• Live instant publishing with sub-50ms cloud edge hosting & free SSL\n• Custom Domain connection included (link yourdomain.com at no extra cost)\n• 24/7 AI Receptionist chatbot for website visitors\n• 1-Click WhatsApp & Phone Call buttons\n• All 10 industry starter templates\n• High-converting AI copywriting & media uploads\n\nSimple flat $1/month pricing with no hidden add-on fees.`;
   }
 
   // 5. Headlines / Catchy Copy / Hero
@@ -229,7 +228,7 @@ function getSmartCopilotReply(message: string, context?: string): string {
 
   // 6. Custom Domain
   if (q.includes('domain') || q.includes('cname') || q.includes('dns') || q.includes('url')) {
-    return `Connecting your custom domain is completely free ($0):\n\n1. In the editor sidebar, navigate to the **"Domain"** tab.\n2. Enter your custom domain (e.g. \`www.yourbusiness.com\` or \`yourbusiness.com\`).\n3. In your domain registrar (GoDaddy, Namecheap, Cloudflare, Hostinger), add a **CNAME** DNS record pointing to our edge gateway.\n4. Click **Save Domain**. Once DNS propagates (usually 5-30 minutes), your custom domain will be live with automatic SSL!`;
+    return `Connecting your custom domain is included in your $1/month plan:\n\n1. In the editor sidebar, navigate to the **"Domain"** tab.\n2. Enter your custom domain (e.g. \`www.yourbusiness.com\` or \`yourbusiness.com\`).\n3. In your domain registrar (GoDaddy, Namecheap, Cloudflare, Hostinger), add a **CNAME** DNS record pointing to our edge gateway.\n4. Click **Save Domain**. Once DNS propagates (usually 5-30 minutes), your custom domain will be live with automatic SSL!`;
   }
 
   // 7. Theme / Colors / Fonts / Logo
@@ -259,7 +258,7 @@ Here is what you can do right now:
 • **Design & Copy:** Head to the **Hero** tab to craft your headline or the **Sections** tab to list your services.
 • **1-Click WhatsApp:** Open the **CTA (WhatsApp & Call)** tab to connect your WhatsApp number.
 • **24/7 AI Receptionist:** Turn on the **AI Bot** tab to greet and assist your visitors automatically.
-• **Custom Domain:** Link your own web address under the **Domain** tab for free.
+• **Custom Domain:** Link your own web address under the **Domain** tab.
 • **Go Live:** Click the blue **Publish** button at the top whenever you're ready!
 
 What would you like to customize next?`;
@@ -340,14 +339,14 @@ aiRoutes.post('/assistant', async (c) => {
         const systemPrompt = `You are LywuAi Copilot, the official AI website builder guide and coach built into LywuAi (Live Your Website Using AI).
 Your mission is to help users design, configure, write copy for, and launch high-converting business websites easily, and guide them through all features of the LywuAi platform.
 
-=== ABOUT LYWUAI & 100% FREE PLATFORM ===
-- LywuAi is 100% FREE for all users — no credit card, no subscription, and no hidden fees required.
+=== ABOUT LYWUAI ($1/MONTH ALL-INCLUSIVE PLAN) ===
+- LywuAi is just $1/month for all users with transparent, all-inclusive pricing and no hidden upsells.
 - Every user gets immediate, full access to all features:
   * Instant 1-click live publishing with ultra-fast sub-50ms global edge hosting, 99.9% uptime, and automatic free SSL.
   * 10 industry starter templates with real-time visual editing.
   * Generous AI copy generation (up to 100 generations per day).
   * 24/7 AI Receptionist visitor chatbot for their live site.
-  * Free Custom Domain connection (bring your own domain for $0).
+  * Custom Domain connection included (bring your own domain at no extra charge).
   * WhatsApp and Phone Call 1-click floating action buttons.
   * Smart spam protection and customer inquiry inbox.
 - For bespoke high-end custom web design, marketing funnels, or custom AI solutions, users can partner with our agency GrowthMachine Studio (https://growthmachinestudio.com/).
