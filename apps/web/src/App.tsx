@@ -162,24 +162,16 @@ export const App: React.FC = () => {
           <div>
             {/* ── Hero ── */}
             <div className="text-center py-16 sm:py-24 max-w-3xl mx-auto space-y-6">
-              {/* Pricing Tier Badges */}
-              <div className="flex items-center justify-center gap-3 mb-6">
-                <div className="bg-green-50 text-green-700 px-3 py-1 rounded-full text-xs font-bold">
-                  Free Tier Available
-                </div>
-                <div className="bg-amber-50 text-amber-700 px-3 py-1 rounded-full text-xs font-bold">
-                  Starter: $0.99/mo
-                </div>
-                <div className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-bold">
-                  Pro: $2.99/mo
-                </div>
+              {/* Hero Badge */}
+              <div className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-xs">
+                ⚡ Just $1/Month • Custom Domain &amp; 24/7 AI Receptionist Included
               </div>
 
               <h1 className="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-none">
                 Launch Your Business Website in 60 Seconds.
               </h1>
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-                Professional responsive templates, smart AI copy generation, instant live preview, WhatsApp chat, and everything you need to grow your business online.
+                Mobile-ready templates, AI-written copy, instant live preview, 1-click WhatsApp chat, and a 24/7 AI Receptionist — everything your business needs to get customers online.
               </p>
               
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
