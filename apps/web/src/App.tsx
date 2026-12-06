@@ -171,8 +171,29 @@ export const App: React.FC = () => {
                 Launch Your Business Website in 60 Seconds.
               </h1>
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-                Mobile-ready templates, AI-written copy, instant live preview, 1-click WhatsApp chat, and a 24/7 AI Receptionist — everything your business needs to get customers online.
+                Everything your business needs to get customers online — all for just <strong className="text-slate-900">$1/month</strong>:
               </p>
+
+              <ul className="flex flex-wrap items-center justify-center gap-2.5 max-w-2xl mx-auto pt-1 text-xs font-bold">
+                <li className="px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                  🎨 Responsive Templates
+                </li>
+                <li className="px-3.5 py-1.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
+                  ✨ Smart AI Copy Generation
+                </li>
+                <li className="px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                  ⚡ Instant Live Preview
+                </li>
+                <li className="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  💬 1-Click WhatsApp Chat
+                </li>
+                <li className="px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  🤖 24/7 AI Receptionist
+                </li>
+                <li className="px-3.5 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                  🌐 Your Own Custom Domain (+$1/mo extra)
+                </li>
+              </ul>
               
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
                 <button
