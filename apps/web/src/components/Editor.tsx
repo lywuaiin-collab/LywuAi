@@ -787,8 +787,8 @@ export const Editor: React.FC<EditorProps> = ({ initialSite, subscription: _subs
                   <div>
                     <div className="flex items-center space-x-1.5">
                       <h4 className="font-extrabold text-slate-900 text-sm">Custom Domain</h4>
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
-                        FREE
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-black bg-indigo-100 text-indigo-800 border border-indigo-300">
+                        $1
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-500 mt-0.5">
@@ -867,8 +867,8 @@ export const Editor: React.FC<EditorProps> = ({ initialSite, subscription: _subs
                   <div>
                     <div className="flex items-center space-x-1.5">
                       <h4 className="font-extrabold text-slate-900 text-sm">24/7 AI Receptionist</h4>
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
-                        FREE
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-black bg-indigo-100 text-indigo-800 border border-indigo-300">
+                        $1
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-500 mt-0.5">

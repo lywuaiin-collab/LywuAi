@@ -50,6 +50,8 @@ export const App: React.FC = () => {
     } else if (path === 'shipping' || path === 'delivery') {
       setPolicyTab('shipping');
       setPolicyModalOpen(true);
+    } else if (path === 'pricing') {
+      // Open pricing modal or scroll to pricing section
     }
   }, []);
 
@@ -90,7 +92,7 @@ export const App: React.FC = () => {
   const handleDeleteSite = async (siteId: string) => {
     const ok = await deleteSite(siteId);
     if (ok) {
-      setSites((prev) => prev.filter((s) => s.id !== siteId));
+      setSites((prev) => prev.filter((s) => s.id !== s.id));
     } else {
       alert('Failed to delete site');
     }
@@ -160,23 +162,33 @@ export const App: React.FC = () => {
           <div>
             {/* ── Hero ── */}
             <div className="text-center py-16 sm:py-24 max-w-3xl mx-auto space-y-6">
-              <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-xs">
-                ⚡ $1/month only • Custom Domain &amp; AI Receptionist Included
-              </span>
+              {/* Pricing Tier Badges */}
+              <div className="flex items-center justify-center gap-3 mb-6">
+                <div className="bg-green-50 text-green-700 px-3 py-1 rounded-full text-xs font-bold">
+                  Free Tier Available
+                </div>
+                <div className="bg-amber-50 text-amber-700 px-3 py-1 rounded-full text-xs font-bold">
+                  Starter: $0.99/mo
+                </div>
+                <div className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-bold">
+                  Pro: $2.99/mo
+                </div>
+              </div>
+
               <h1 className="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-none">
                 Launch Your Business Website in 60 Seconds.
               </h1>
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-                Professional responsive templates, smart AI copy generation, instant live preview, WhatsApp chat, 24/7 AI Receptionist, and your own custom domain — all for just $1/month.
+                Professional responsive templates, smart AI copy generation, instant live preview, WhatsApp chat, and everything you need to grow your business online.
               </p>
+              
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
                 <button
                   onClick={() => setAuthModalOpen(true)}
                   className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-xl shadow-blue-500/25 transition transform hover:-translate-y-0.5"
                 >
-                  Start Building — $1/month only
+                  Get Started Free
                 </button>
-                {/* Browse Templates scrolls down — NO login popup */}
                 <a
                   href="#templates"
                   className="w-full sm:w-auto px-6 py-3.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm transition"
@@ -185,32 +197,7 @@ export const App: React.FC = () => {
                 </a>
               </div>
 
-              {/* Feature Highlights Grid (Business-Oriented) */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-14 text-left">
-                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
-                  <div className="text-xl mb-2">⚡</div>
-                  <h3 className="font-bold text-sm text-slate-900 mb-1">Loads Instantly on Any Phone</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    Your business website opens in a blink on mobile and desktop, with automatic SSL security included.
-                  </p>
-                </div>
-                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
-                  <div className="text-xl mb-2">💬</div>
-                  <h3 className="font-bold text-sm text-slate-900 mb-1">Get Customers on WhatsApp</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    Turn visitors into paying clients with 1-click floating WhatsApp chat and direct phone call buttons.
-                  </p>
-                </div>
-                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
-                  <div className="text-xl mb-2">🤖</div>
-                  <h3 className="font-bold text-sm text-slate-900 mb-1">24/7 AI Receptionist &amp; Leads</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    An AI assistant answers visitor questions day and night, while spam-free forms send real leads to your inbox.
-                  </p>
-                </div>
-              </div>
-
-              {/* 3 Simple Steps for Business Owners */}
+              {/* Simple 3-Step Setup */}
               <div className="pt-12">
                 <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs">
                   <div className="text-xs font-extrabold uppercase tracking-wider text-blue-600 mb-1">
@@ -249,7 +236,7 @@ export const App: React.FC = () => {
                       <div>
                         <h3 className="font-bold text-sm text-slate-900">Publish &amp; Get Leads</h3>
                         <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                          Go live in 1 click, connect your own domain, and start receiving WhatsApp messages and inquiries.
+                          Go live in 1 click, connect your own domain, and start receiving WhatsApp messages.
                         </p>
                       </div>
                     </div>
@@ -258,7 +245,77 @@ export const App: React.FC = () => {
               </div>
             </div>
 
-            {/* ── Template Showcase — 100% public, no login to browse or preview ── */}
+            {/* Pricing Overview (Above Template Showcase) */}
+            <div className="py-16">
+              <h2 className="text-3xl font-black text-slate-900 text-center mb-12">
+                Simple Pricing. No Surprises.
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                {/* Free Tier */}
+                <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center">
+                  <h3 className="font-bold text-lg text-slate-900 mb-4">Free Tier</h3>
+                  <div className="text-3xl font-black text-slate-900 mb-4">$0<span className="text-base font-medium text-slate-500">/mo</span></div>
+                  <ul className="text-sm text-slate-600 space-y-2 mb-6">
+                    <li>✓ Preview your site</li>
+                    <li>✓ 4 Templates</li>
+                    <li>✓ 10 AI generations/day</li>
+                    <li>✗ Custom domain</li>
+                    <li>✗ Publish live site</li>
+                    <li className="text-xs italic">15-day free trial available</li>
+                  </ul>
+                  <button 
+                    onClick={() => setAuthModalOpen(true)}
+                    className="w-full px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-50 transition"
+                  >
+                    Start Free
+                  </button>
+                </div>
+
+                {/* Starter Tier - Intro Price */}
+                <div className="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-6 text-center">
+                  <h3 className="font-bold text-lg text-emerald-900 mb-2">Starter</h3>
+                  <span className="inline-block bg-emerald-600 text-white text-xs font-bold px-2 py-0.5 rounded-full mb-4">
+                    Limited Time
+                  </span>
+                  <div className="text-3xl font-black text-emerald-900 mb-4">$0.99<span className="text-base font-medium text-emerald-700">/mo</span></div>
+                  <ul className="text-sm text-slate-600 space-y-2 mb-6">
+                    <li>✓ Publish live site</li>
+                    <li>✓ Custom domain</li>
+                    <li>✓ Unlimited AI generations</li>
+                    <li>✓ WhatsApp CTAs</li>
+                    <li>✓ Contact forms</li>
+                    <li className="text-xs italic">Great for early adopters!</li>
+                  </ul>
+                  <button 
+                    onClick={() => setAuthModalOpen(true)}
+                    className="w-full px-4 py-2 rounded-xl bg-emerald-600 text-white font-medium hover:bg-emerald-700 transition"
+                  >
+                    Get Starter Rate
+                  </button>
+                </div>
+
+                {/* Pro Tier */}
+                <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center">
+                  <h3 className="font-bold text-lg text-slate-900 mb-4">Pro</h3>
+                  <div className="text-3xl font-black text-slate-900 mb-4">$2.99<span className="text-base font-medium text-slate-500">/mo</span></div>
+                  <ul className="text-sm text-slate-600 space-y-2 mb-6">
+                    <li>✓ Everything in Starter</li>
+                    <li>✓ 24/7 AI Receptionist</li>
+                    <li>✓ Badge removal</li>
+                    <li>✓ Advanced SEO tools</li>
+                    <li>✓ Premium support</li>
+                  </ul>
+                  <button 
+                    onClick={() => setAuthModalOpen(true)}
+                    className="w-full px-4 py-2 rounded-xl border border-blue-600 text-blue-600 font-medium hover:bg-blue-50 transition"
+                  >
+                    Go Pro
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* ── Template Showcase ── */}
             <TemplateShowcase onUseTemplate={() => setAuthModalOpen(true)} />
           </div>
         ) : view === 'template_picker' ? (
@@ -300,13 +357,7 @@ export const App: React.FC = () => {
               onClick={() => { setPolicyTab('refund'); setPolicyModalOpen(true); }}
               className="hover:text-blue-600 transition"
             >
-              Refund &amp; Cancellation
-            </button>
-            <button
-              onClick={() => { setPolicyTab('shipping'); setPolicyModalOpen(true); }}
-              className="hover:text-blue-600 transition"
-            >
-              Shipping &amp; Delivery
+              Refund Policy
             </button>
             <button
               onClick={() => { setPolicyTab('contact'); setPolicyModalOpen(true); }}

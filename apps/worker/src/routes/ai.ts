@@ -218,7 +218,7 @@ function getSmartCopilotReply(message: string, context?: string): string {
 
   // 4. Pricing / Free / Cost / Plans
   if (q.includes('free') || q.includes('price') || q.includes('pricing') || q.includes('cost') || q.includes('plan') || q.includes('$3') || q.includes('$1') || q.includes('upgrade') || q.includes('subscription')) {
-    return `✨ **LywuAi is $1/month only for all users!**\n\nEvery account includes:\n• Live instant publishing with sub-50ms cloud edge hosting & free SSL\n• Custom Domain connection included (link yourdomain.com at no extra cost)\n• 24/7 AI Receptionist chatbot for website visitors\n• 1-Click WhatsApp & Phone Call buttons\n• All 10 industry starter templates\n• High-converting AI copywriting & media uploads\n\nSimple flat $1/month pricing with no hidden add-on fees.`;
+    return `✨ **LywuAi is $1/month only for all users!**\n\nEvery account includes:\n• Live instant publishing with sub-50ms cloud edge hosting & free SSL\n• Custom Domain connection ($1 to link yourdomain.com)\n• 24/7 AI Receptionist chatbot for website visitors\n• 1-Click WhatsApp & Phone Call buttons\n• All 10 industry starter templates\n• High-converting AI copywriting & media uploads\n\nSimple flat $1/month pricing with no hidden add-on fees.`;
   }
 
   // 5. Headlines / Catchy Copy / Hero
@@ -228,7 +228,7 @@ function getSmartCopilotReply(message: string, context?: string): string {
 
   // 6. Custom Domain
   if (q.includes('domain') || q.includes('cname') || q.includes('dns') || q.includes('url')) {
-    return `Connecting your custom domain is included in your $1/month plan:\n\n1. In the editor sidebar, navigate to the **"Domain"** tab.\n2. Enter your custom domain (e.g. \`www.yourbusiness.com\` or \`yourbusiness.com\`).\n3. In your domain registrar (GoDaddy, Namecheap, Cloudflare, Hostinger), add a **CNAME** DNS record pointing to our edge gateway.\n4. Click **Save Domain**. Once DNS propagates (usually 5-30 minutes), your custom domain will be live with automatic SSL!`;
+    return `Connecting your custom domain is just $1:\n\n1. In the editor sidebar, navigate to the **"Domain"** tab.\n2. Enter your custom domain (e.g. \`www.yourbusiness.com\` or \`yourbusiness.com\`).\n3. In your domain registrar (GoDaddy, Namecheap, Cloudflare, Hostinger), add a **CNAME** DNS record pointing to our edge gateway.\n4. Click **Save Domain**. Once DNS propagates (usually 5-30 minutes), your custom domain will be live with automatic SSL!`;
   }
 
   // 7. Theme / Colors / Fonts / Logo
@@ -346,7 +346,7 @@ Your mission is to help users design, configure, write copy for, and launch high
   * 10 industry starter templates with real-time visual editing.
   * Generous AI copy generation (up to 100 generations per day).
   * 24/7 AI Receptionist visitor chatbot for their live site.
-  * Custom Domain connection included (bring your own domain at no extra charge).
+  * Custom Domain connection ($1 to bring your own domain).
   * WhatsApp and Phone Call 1-click floating action buttons.
   * Smart spam protection and customer inquiry inbox.
 - For bespoke high-end custom web design, marketing funnels, or custom AI solutions, users can partner with our agency GrowthMachine Studio (https://growthmachinestudio.com/).
