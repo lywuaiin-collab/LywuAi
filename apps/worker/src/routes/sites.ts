@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { authMiddleware } from '../middleware/auth';
 import { getTemplate } from '@lywuai/templates';
+import { getUserPlanInfo } from '../lib/subscription';
 import type { Env, HonoVariables } from '../types';
 import type { Site, SiteContent } from '@lywuai/shared';
 
@@ -240,6 +241,17 @@ siteRoutes.post('/:id/publish', async (c) => {
   try {
     const authUser = c.get('user');
     const siteId = c.req.param('id');
+
+    const planInfo = await getUserPlanInfo(c.env.DB, authUser.userId);
+    if (!planInfo.canPublish) {
+      return c.json(
+        {
+          error: 'An active subscription is required to publish your website live.',
+          requiresPayment: true,
+        },
+        402
+      );
+    }
 
     const site = await c.env.DB.prepare(
       'SELECT id, owner_id, name, slug, template_id, content_json FROM sites WHERE id = ? AND owner_id = ?'

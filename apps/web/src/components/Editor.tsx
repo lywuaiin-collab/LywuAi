@@ -4,6 +4,7 @@ import { getTemplate } from '@lywuai/templates';
 import { autosaveSite, publishSite } from '../api';
 import { ImagePickerModal } from './ImagePickerModal';
 import { UserGuideModal } from './UserGuideModal';
+import { PaymentModal } from './PaymentModal';
 import {
   ArrowLeft,
   Smartphone,
@@ -54,6 +55,7 @@ export const Editor: React.FC<EditorProps> = ({ initialSite, subscription: _subs
   // Image Picker Modal state
   const [imagePickerTarget, setImagePickerTarget] = useState<'hero' | null>(null);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [paymentModalOpen, setPaymentModalOpen] = useState(false);
 
   const dirtyRef = useRef(false);
   const autosaveTimerRef = useRef<any>(null);
@@ -121,6 +123,8 @@ export const Editor: React.FC<EditorProps> = ({ initialSite, subscription: _subs
       setSite((s) => ({ ...s, status: 'published', slug: res.slug || s.slug, custom_domain: customDomain || null }));
       const liveLink = customDomain ? `https://${customDomain}` : `${window.location.origin}${res.url}`;
       alert(`🎉 Congratulations! Your website is live at ${liveLink}`);
+    } else if (res.requiresPayment) {
+      setPaymentModalOpen(true);
     } else {
       alert('Publishing error: ' + (res.error || 'Please try again.'));
     }
@@ -982,6 +986,16 @@ export const Editor: React.FC<EditorProps> = ({ initialSite, subscription: _subs
       <UserGuideModal
         isOpen={guideOpen}
         onClose={() => setGuideOpen(false)}
+      />
+
+      {/* Payment Modal (opens when publishing requires an active subscription) */}
+      <PaymentModal
+        isOpen={paymentModalOpen}
+        onClose={() => setPaymentModalOpen(false)}
+        onSuccess={async () => {
+          setPaymentModalOpen(false);
+          await handlePublish();
+        }}
       />
 
       {/* Image Picker Modal */}

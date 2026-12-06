@@ -96,11 +96,11 @@ export async function autosaveSite(id: string, payload: { content?: SiteContent;
   }
 }
 
-export async function publishSite(id: string): Promise<{ success: boolean; url?: string; slug?: string; error?: string }> {
+export async function publishSite(id: string): Promise<{ success: boolean; url?: string; slug?: string; error?: string; requiresPayment?: boolean }> {
   try {
     const res = await fetch(`/api/sites/${id}/publish`, { method: 'POST' });
     const data = await res.json();
-    if (!res.ok) return { success: false, error: data.error };
+    if (!res.ok) return { success: false, error: data.error, requiresPayment: Boolean(data.requiresPayment || res.status === 402) };
     return { success: true, url: data.url, slug: data.slug };
   } catch {
     return { success: false, error: 'Publish failed' };
