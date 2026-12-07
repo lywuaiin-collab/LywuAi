@@ -197,7 +197,7 @@ export interface Subscription {
   owner_id: string;
   razorpay_subscription_id?: string | null;
   razorpay_customer_id?: string | null;
-  plan: 'free' | 'pro' | 'business';
+  plan: 'free' | 'starter' | 'pro' | 'business';
   billing_cycle?: 'monthly' | 'yearly';
   status: 'active' | 'inactive' | 'cancelled' | 'past_due';
   current_period_start?: string | null;

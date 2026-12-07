@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import type { User, Site, SiteContent, Subscription, TrialStatus } from '@lywuai/shared';
 import { fetchMe, fetchUserSites, fetchSite, deleteSite, logoutUser, getSubscriptionStatus } from './api';
 import { Navbar } from './components/Navbar';
@@ -158,40 +158,40 @@ export const App: React.FC = () => {
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {!user ? (
-          // Landing View for Visitors — public, no login needed to browse
+          // Landing View for Visitors â€” public, no login needed to browse
           <div>
-            {/* ── Hero ── */}
+            {/* â”€â”€ Hero â”€â”€ */}
             <div className="text-center py-16 sm:py-24 max-w-3xl mx-auto space-y-6">
               {/* Hero Badge */}
               <div className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-xs">
-                ⚡ Just $1/Month • Custom Domain &amp; 24/7 AI Receptionist Included
+                âš¡ Just $1/Month â€¢ Custom Domain &amp; 24/7 AI Receptionist Included
               </div>
 
               <h1 className="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-none">
                 Launch Your Business Website in 60 Seconds.
               </h1>
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-                Everything your business needs to get customers online — all for just <strong className="text-slate-900">$1/month</strong>:
+                Everything your business needs to get customers online â€” all for just <strong className="text-slate-900">$1/month</strong>:
               </p>
 
               <ul className="flex flex-wrap items-center justify-center gap-2.5 max-w-2xl mx-auto pt-1 text-xs font-bold">
                 <li className="px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-                  🎨 Responsive Templates
+                  ðŸŽ¨ Responsive Templates
                 </li>
                 <li className="px-3.5 py-1.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
-                  ✨ Smart AI Copy Generation
+                  âœ¨ Smart AI Copy Generation
                 </li>
                 <li className="px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                  ⚡ Instant Live Preview
+                  âš¡ Instant Live Preview
                 </li>
                 <li className="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  💬 1-Click WhatsApp Chat
+                  ðŸ’¬ 1-Click WhatsApp Chat
                 </li>
                 <li className="px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-                  🤖 24/7 AI Receptionist
+                  ðŸ¤– 24/7 AI Receptionist
                 </li>
                 <li className="px-3.5 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
-                  🌐 Your Own Custom Domain (+$1/mo extra)
+                  ðŸŒ Your Own Custom Domain (+$1/mo extra)
                 </li>
               </ul>
               
@@ -206,7 +206,7 @@ export const App: React.FC = () => {
                   href="#templates"
                   className="w-full sm:w-auto px-6 py-3.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm transition"
                 >
-                  Browse Templates ↓
+                  Browse Templates â†“
                 </a>
               </div>
 
@@ -259,76 +259,73 @@ export const App: React.FC = () => {
             </div>
 
             {/* Pricing Overview (Above Template Showcase) */}
-            <div className="py-16">
-              <h2 className="text-3xl font-black text-slate-900 text-center mb-12">
-                Simple Pricing. No Surprises.
+            <section id="templates" className="py-16">
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 text-center mb-12">
+                Browse Templates â†“
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-                {/* Free Tier */}
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center">
-                  <h3 className="font-bold text-lg text-slate-900 mb-4">Free Tier</h3>
-                  <div className="text-3xl font-black text-slate-900 mb-4">$0<span className="text-base font-medium text-slate-500">/mo</span></div>
-                  <ul className="text-sm text-slate-600 space-y-2 mb-6">
-                    <li>✓ Preview your site</li>
-                    <li>✓ 4 Templates</li>
-                    <li>✓ 10 AI generations/day</li>
-                    <li>✗ Custom domain</li>
-                    <li>✗ Publish live site</li>
-                    <li className="text-xs italic">15-day free trial available</li>
-                  </ul>
-                  <button 
-                    onClick={() => setAuthModalOpen(true)}
-                    className="w-full px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-50 transition"
-                  >
-                    Start Free
-                  </button>
+              
+              <div className="max-w-xl mx-auto bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 rounded-3xl p-8 sm:p-12 text-white text-center shadow-2xl shadow-blue-500/25">
+                <div className="text-2xl sm:text-3xl font-black mb-4">âš¡ AI Business Website</div>
+                
+                <div className="flex items-baseline justify-center gap-2 mb-6">
+                  <span className="text-7xl sm:text-8xl font-extrabold leading-none">$1</span>
+                  <span className="text-3xl opacity-90">/month</span>
                 </div>
 
-                {/* Starter Tier - Intro Price */}
-                <div className="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-6 text-center">
-                  <h3 className="font-bold text-lg text-emerald-900 mb-2">Starter</h3>
-                  <span className="inline-block bg-emerald-600 text-white text-xs font-bold px-2 py-0.5 rounded-full mb-4">
-                    Limited Time
-                  </span>
-                  <div className="text-3xl font-black text-emerald-900 mb-4">$0.99<span className="text-base font-medium text-emerald-700">/mo</span></div>
-                  <ul className="text-sm text-slate-600 space-y-2 mb-6">
-                    <li>✓ Publish live site</li>
-                    <li>✓ Custom domain</li>
-                    <li>✓ Unlimited AI generations</li>
-                    <li>✓ WhatsApp CTAs</li>
-                    <li>✓ Contact forms</li>
-                    <li className="text-xs italic">Great for early adopters!</li>
-                  </ul>
-                  <button 
-                    onClick={() => setAuthModalOpen(true)}
-                    className="w-full px-4 py-2 rounded-xl bg-emerald-600 text-white font-medium hover:bg-emerald-700 transition"
-                  >
-                    Get Starter Rate
-                  </button>
+                <div className="bg-white/10 px-6 py-4 rounded-2xl mb-8 max-w-md mx-auto">
+                  <h4 className="text-lg font-bold mb-2">ðŸ’³ Pricing Details</h4>
+                  <p className="text-sm opacity-90">Only $3/year additional for your custom domain (optional but recommended)</p>
                 </div>
 
-                {/* Pro Tier */}
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center">
-                  <h3 className="font-bold text-lg text-slate-900 mb-4">Pro</h3>
-                  <div className="text-3xl font-black text-slate-900 mb-4">$2.99<span className="text-base font-medium text-slate-500">/mo</span></div>
-                  <ul className="text-sm text-slate-600 space-y-2 mb-6">
-                    <li>✓ Everything in Starter</li>
-                    <li>✓ 24/7 AI Receptionist</li>
-                    <li>✓ Badge removal</li>
-                    <li>✓ Advanced SEO tools</li>
-                    <li>✓ Premium support</li>
-                  </ul>
-                  <button 
-                    onClick={() => setAuthModalOpen(true)}
-                    className="w-full px-4 py-2 rounded-xl border border-blue-600 text-blue-600 font-medium hover:bg-blue-50 transition"
-                  >
-                    Go Pro
-                  </button>
-                </div>
+                <ul className="list-none text-left max-w-md mx-auto mb-8 space-y-3">
+                  <li className="flex items-center gap-3 py-2 border-b border-white/10">
+                    <span className="text-lg">âœ“</span>
+                    <span className="font-medium">All Features Included</span>
+                  </li>
+                  <li className="flex items-center gap-3 py-2 border-b border-white/10">
+                    <span className="text-lg">âœ“</span>
+                    <span className="font-medium">Mobile-responsive design</span>
+                  </li>
+                  <li className="flex items-center gap-3 py-2 border-b border-white/10">
+                    <span className="text-lg">âœ“</span>
+                    <span className="font-medium">WhatsApp chat widget</span>
+                  </li>
+                  <li className="flex items-center gap-3 py-2 border-b border-white/10">
+                    <span className="text-lg">âœ“</span>
+                    <span className="font-medium">24/7 AI Receptionist</span>
+                  </li>
+                  <li className="flex items-center gap-3 py-2 border-b border-white/10">
+                    <span className="text-lg">âœ“</span>
+                    <span className="font-medium">Smart contact forms</span>
+                  </li>
+                  <li className="flex items-center gap-3 py-2 border-b border-white/10">
+                    <span className="text-lg">âœ“</span>
+                    <span className="font-medium">Social media integration</span>
+                  </li>
+                  <li className="flex items-center gap-3 py-2 border-b border-white/10">
+                    <span className="text-lg">âœ“</span>
+                    <span className="font-medium">Email &amp; phone CTAs</span>
+                  </li>
+                  <li className="flex items-center gap-3 py-2 border-t-0">
+                    <span className="text-lg">âœ“</span>
+                    <span className="font-medium">Instant loading speed</span>
+                  </li>
+                </ul>
+
+                <button
+                  onClick={() => setAuthModalOpen(true)}
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-black text-base shadow-xl shadow-emerald-500/30 transition-transform hover:-translate-y-0.5"
+                >
+                  Start Building â†’
+                </button>
+                
+                <p className="mt-4 text-xs opacity-80">
+                  No credit card required â€¢ Cancel anytime
+                </p>
               </div>
-            </div>
+            </section>
 
-            {/* ── Template Showcase ── */}
+            {/* â”€â”€ Template Showcase â”€â”€ */}
             <TemplateShowcase onUseTemplate={() => setAuthModalOpen(true)} />
           </div>
         ) : view === 'template_picker' ? (
@@ -381,7 +378,7 @@ export const App: React.FC = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100 space-y-3 sm:space-y-0">
-            <div>© {new Date().getFullYear()} LywuAi — Launch Your Website Using AI. All rights reserved.</div>
+            <div>Â© {new Date().getFullYear()} LywuAi â€” Launch Your Website Using AI. All rights reserved.</div>
 
             <div className="studio-credit inline-flex items-center gap-2.5 rounded-full border border-slate-200/90 px-4 py-1.5 bg-white/90">
               <span className="studio-credit__pulse h-2 w-2 shrink-0 rounded-full bg-amber-400" aria-hidden="true"></span>
@@ -441,3 +438,4 @@ export const App: React.FC = () => {
     </div>
   );
 };
+

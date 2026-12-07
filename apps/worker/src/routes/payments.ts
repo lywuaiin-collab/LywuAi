@@ -2,6 +2,11 @@
  * Payment Routes — Razorpay Integration
  * Covers: UPI, Credit/Debit Cards, Net Banking, Wallets, EMI
  *
+ * Pricing Strategy (All prices in INR):
+ * - Starter: ₹83/month ($0.99) - Intro price for early adopters
+ * - Pro: ₹249/month ($2.99 standard) - Full features, custom domain, AI Receptionist
+ * - Business: ₹799/month ($9.99) - Team features (coming soon)
+ *
  * All Razorpay API calls use fetch() — 100% Cloudflare Workers compatible.
  */
 
@@ -46,16 +51,24 @@ async function verifyRazorpaySignature(
     const computed = Array.from(new Uint8Array(sigBytes))
       .map((b) => b.toString(16).padStart(2, '0'))
       .join('');
-    return computed === signature;
+    if (computed.length !== signature.length) return false;
+    let diff = 0;
+    for (let i = 0; i < computed.length; i++) diff |= computed.charCodeAt(i) ^ signature.charCodeAt(i);
+    return diff === 0;
   } catch {
     return false;
   }
 }
 
-// Pricing Constants (INR)
-// Pro Plan: ₹249/mo (24,900 paise) or ₹2,499/yr (249,900 paise — Save 17%)
-// Business Plan: ₹799/mo (79,900 paise) or ₹7,999/yr (799,900 paise — Save ~17%)
+// Pricing Constants (INR paise)
+// Starter: ₹83/mo ($0.99 intro price - LIMITED TIME)
+// Pro: ₹249/mo ($2.99 standard) or ₹2,499/yr (Save 17% - $29.99/year)
+// Business: ₹799/mo ($9.99) or ₹7,999/yr (Save ~17% - $89.99/year)
 const PRICING = {
+  starter: {
+    monthly: 8300,  // ₹83 = $0.99
+    yearly: 89900,  // ₹899 = $9.99/year (intro annual)
+  },
   pro: {
     monthly: 24900,
     yearly: 249900,
@@ -70,7 +83,7 @@ const PRO_CURRENCY = 'INR';
 
 // ────────────────────────────────────────────────────────────
 // POST /api/payments/create-order
-// Creates a Razorpay order for Pro or Business (Monthly or Yearly)
+// Creates a Razorpay order for any plan (Starter/Pro/Business)
 // ────────────────────────────────────────────────────────────
 paymentRoutes.post('/create-order', authMiddleware, async (c) => {
   const user = c.get('user');
@@ -80,9 +93,9 @@ paymentRoutes.post('/create-order', authMiddleware, async (c) => {
   const keySecret = env.RAZORPAY_KEY_SECRET;
 
   const reqBody = await c.req
-    .json<{ plan?: 'pro' | 'business'; period?: 'monthly' | 'yearly' }>()
-    .catch(() => ({} as { plan?: 'pro' | 'business'; period?: 'monthly' | 'yearly' }));
-  const plan = reqBody.plan === 'business' ? 'business' : 'pro';
+    .json<{ plan?: 'starter' | 'pro' | 'business'; period?: 'monthly' | 'yearly' }>()
+    .catch(() => ({} as { plan?: 'starter' | 'pro' | 'business'; period?: 'monthly' | 'yearly' }));
+  const plan = reqBody.plan === 'business' ? 'business' : reqBody.plan === 'starter' ? 'starter' : 'pro';
   const period = reqBody.period === 'yearly' ? 'yearly' : 'monthly';
   const amountPaise = PRICING[plan][period];
 
@@ -147,12 +160,12 @@ paymentRoutes.post('/verify', authMiddleware, async (c) => {
     razorpay_order_id: string;
     razorpay_payment_id: string;
     razorpay_signature: string;
-    plan?: 'pro' | 'business';
+    plan?: 'starter' | 'pro' | 'business';
     period?: 'monthly' | 'yearly';
   }>();
 
   const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = body;
-  const plan = body.plan === 'business' ? 'business' : 'pro';
+  const plan = body.plan === 'business' ? 'business' : body.plan === 'starter' ? 'starter' : 'pro';
   const period = body.period === 'yearly' ? 'yearly' : 'monthly';
   const amountPaise = PRICING[plan][period];
 
@@ -235,7 +248,7 @@ paymentRoutes.get('/status', authMiddleware, async (c) => {
       .bind(user.userId)
       .first<{
         id: string;
-        plan: 'free' | 'pro' | 'business';
+        plan: 'free' | 'starter' | 'pro' | 'business';
         billing_cycle: 'monthly' | 'yearly';
         status: string;
         current_period_start: string | null;
@@ -318,12 +331,11 @@ paymentRoutes.post('/webhook', async (c) => {
   const rawBody = await c.req.text();
   const signature = c.req.header('x-razorpay-signature') || '';
 
-  // Verify webhook authenticity
-  if (webhookSecret) {
-    const valid = await verifyRazorpaySignature(rawBody, signature, webhookSecret);
-    if (!valid) {
-      return c.json({ error: 'Invalid webhook signature' }, 400);
-    }
+  if (!webhookSecret) {
+    return c.json({ error: 'Webhook secret not configured' }, 500);
+  }
+  if (!(await verifyRazorpaySignature(rawBody, signature, webhookSecret))) {
+    return c.json({ error: 'Invalid webhook signature' }, 400);
   }
 
   let event: { event: string; payload: Record<string, any> };
@@ -340,19 +352,29 @@ paymentRoutes.post('/webhook', async (c) => {
       // Extract notes to find user_id
       const payment = event.payload?.payment?.entity;
       const userId = payment?.notes?.user_id;
+      const plan = payment?.notes?.plan === 'business' ? 'business' : payment?.notes?.plan === 'starter' ? 'starter' : 'pro';
+      const period = payment?.notes?.period === 'yearly' ? 'yearly' : 'monthly';
+      const expected = PRICING?.[plan]?.[period];
+      if (!expected) {
+        return c.json({ error: 'Invalid pricing configuration' }, 500);
+      }
+      if (payment?.status !== 'captured' || payment?.amount !== expected || (payment?.currency && payment.currency !== 'INR')) {
+        return c.json({ error: 'Amount or currency mismatch' }, 400);
+      }
       if (userId) {
         const now = new Date();
-        const periodEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+        const periodEnd = new Date(now.getTime() + (period === 'yearly' ? 365 : 30) * 864e5);
         await env.DB.prepare(
           `INSERT INTO subscriptions (id, owner_id, plan, status, current_period_start, current_period_end, created_at, updated_at)
-           VALUES (?, ?, 'pro', 'active', ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+           VALUES (?, ?, ?, 'active', ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
            ON CONFLICT(owner_id) DO UPDATE SET
-             status = 'active', plan = 'pro',
+             razorpay_subscription_id = excluded.razorpay_subscription_id,
+             status = 'active', plan = excluded.plan,
              current_period_start = excluded.current_period_start,
              current_period_end = excluded.current_period_end,
              updated_at = CURRENT_TIMESTAMP`
         )
-          .bind(nanoid(), userId, now.toISOString(), periodEnd.toISOString())
+          .bind(nanoid(), userId, plan, now.toISOString(), periodEnd.toISOString())
           .run();
       }
     } else if (eventType === 'subscription.activated') {
@@ -378,7 +400,7 @@ paymentRoutes.post('/webhook', async (c) => {
       const sub = event.payload?.subscription?.entity;
       const userId = sub?.notes?.user_id;
       if (userId) {
-        await env.DB.prepare(
+        await c.env.DB.prepare(
           "UPDATE subscriptions SET status = 'cancelled', updated_at = CURRENT_TIMESTAMP WHERE owner_id = ?"
         )
           .bind(userId)
